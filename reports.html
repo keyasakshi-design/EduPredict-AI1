@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}<div class="card border-0 shadow-sm"><div class="card-body p-4"><h2>Reports</h2><p>Download student marks and prediction records as a CSV file. You can open it in Excel.</p><a class="btn btn-primary" href="{{ url_for('download_report') }}">Download CSV Report</a></div></div>{% endblock %}

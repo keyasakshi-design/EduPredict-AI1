@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Performance Analysis{% endblock %}
+{% block content %}<h2>Performance Analysis</h2><p class="text-muted">Summary of subject records (not unique students).</p><div class="row g-3">
+{% for label,value,colour in [('Good',counts['Good'],'success'),('Average',counts['Average'],'warning'),('At Risk',counts['At Risk'],'danger')] %}<div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><h5>{{ label }}</h5><div class="display-5 text-{{ colour }}">{{ value }}</div></div></div></div>{% endfor %}
+</div><div class="card border-0 shadow-sm mt-4"><div class="card-body"><h5>Records by performance category</h5><canvas id="performanceChart" data-good="{{ counts['Good'] }}" data-average="{{ counts['Average'] }}" data-risk="{{ counts['At Risk'] }}"></canvas></div></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>
+const c=document.getElementById('performanceChart');new Chart(c,{type:'bar',data:{labels:['Good','Average','At Risk'],datasets:[{label:'Number of subject records',data:[+c.dataset.good,+c.dataset.average,+c.dataset.risk]}]},options:{responsive:true,scales:{y:{beginAtZero:true}}}});
+</script>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}AI Prediction{% endblock %}
+{% block content %}<h2>Prediction Results</h2><p class="text-muted">Student: {{ name }}</p><div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Subject</th><th>Estimated Marks</th><th>Performance</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.subject }}</td><td>{{ r.predicted_marks }}/100</td><td><span class="badge text-bg-{% if r.performance == 'Good' %}success{% elif r.performance == 'Average' %}warning{% else %}danger{% endif %}">{{ r.performance }}</span></td></tr>{% else %}<tr><td colspan="3" class="p-4 text-center">No predictions yet. Enter marks first.</td></tr>{% endfor %}
+</tbody></table></div></div><a class="btn btn-outline-primary mt-3" href="{{ url_for('students') }}">Back to Students</a>{% endblock %}

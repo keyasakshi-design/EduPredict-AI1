@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Enter Marks{% endblock %}
+{% block content %}<div class="row justify-content-center"><div class="col-lg-8"><div class="card border-0 shadow-sm"><div class="card-body p-4"><h2>Academic Marks</h2><p class="text-muted">{{ student.name }} ({{ student.student_id }})</p>
+<form method="post"><label class="form-label">Subject</label><select class="form-select mb-3" name="subject" required><option value="">Select subject</option>{% for s in ['Mathematics','Physics','Chemistry','English','Biology'] %}<option>{{ s }}</option>{% endfor %}</select>
+<div class="row">{% for key,label in [('previous_marks','Previous Marks'),('internal1','Internal Test 1'),('internal2','Internal Test 2'),('assignments','Assignments'),('project','Project'),('prelims','Preliminary Exam')] %}<div class="col-md-6 mb-3"><label class="form-label">{{ label }} (out of 100)</label><input class="form-control" type="number" min="0" max="100" step="0.5" name="{{ key }}" required></div>{% endfor %}</div>
+<button class="btn btn-primary">Save Marks & Predict</button></form></div></div></div></div>{% endblock %}
